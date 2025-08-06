@@ -318,7 +318,7 @@
                     </form>
                 </div>
                 
-                <!-- Statistiques -->
+                
                 <div class="card">
                     <h2 class="card-title">Statistiques</h2>
                     <div class="stats-grid">
@@ -347,7 +347,7 @@
             </div>
             
             <div>
-                <!-- Recherche et filtre -->
+                
                 <div class="card">
                     <h2 class="card-title">Fiches personnelles</h2>
                     <div class="filters">
@@ -368,7 +368,7 @@
                         </div>
                     </div>
                     
-                    <!-- Tableau des fiches -->
+                
                     <div class="table-responsive">
                         <table id="fichesTable">
                             <thead>
@@ -382,7 +382,7 @@
                                 </tr>
                             </thead>
                             <tbody id="fichesBody">
-                                <!-- Les fiches seront ajoutées ici dynamiquement -->
+                                
                             </tbody>
                         </table>
                     </div>
@@ -392,33 +392,33 @@
     </div>
     
     <script>
-        // Fonction pour retourner la signature de l'étudiant
+        
         function signatureEtudiant() {
             return "BOSS&dev";
         }
         
-        // Structure de données pour stocker les fiches
+        
         let fiches = [];
         let currentSort = { field: 'id', direction: 'asc' };
+    
         
-        // Initialisation de l'application
         function init() {
             document.getElementById('signature').textContent = signatureEtudiant();
             chargerFiches();
             afficherFiches();
             mettreAJourStatistiques();
             
-            // Événement pour le formulaire
+            
             document.getElementById('ficheForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 ajouterFiche();
             });
             
-            // Événements pour la recherche et le filtre
+        
             document.getElementById('recherche').addEventListener('input', filtrerFiches);
             document.getElementById('filtreCategorie').addEventListener('change', filtrerFiches);
             
-            // Événements pour le tri des colonnes
+
             document.querySelectorAll('th[data-sort]').forEach(th => {
                 th.addEventListener('click', () => {
                     const field = th.getAttribute('data-sort');
@@ -427,7 +427,7 @@
             });
         }
         
-        // Alexandre: Charger les fiches depuis le localStorage
+        
         function chargerFiches() {
             const fichesSauvegardees = localStorage.getItem('fiches');
             if (fichesSauvegardees) {
@@ -435,12 +435,12 @@
             }
         }
         
-        // Alexandre: Sauvegarder les fiches dans le localStorage
+        
         function sauvegarderFiches() {
             localStorage.setItem('fiches', JSON.stringify(fiches));
         }
         
-        // Alexandre: Ajouter une nouvelle fiche
+        
         function ajouterFiche() {
             const nom = document.getElementById('nom').value.trim();
             const contact = document.getElementById('contact').value.trim();
@@ -453,7 +453,7 @@
             }
             
             const nouvelleFiche = {
-                id: Date.now(), // Utilisation du timestamp comme identifiant unique
+                id: Date.now(), 
                 nom,
                 contact,
                 categorie,
@@ -466,11 +466,11 @@
             afficherFiches();
             mettreAJourStatistiques();
             
-            // Reinitialiser le formulaire
+        
             document.getElementById('ficheForm').reset();
         }
         
-        // Alexandre: Afficher toutes les fiches dans le tableau
+
         function afficherFiches(fichesAAfficher = fiches) {
             const tbody = document.getElementById('fichesBody');
             tbody.innerHTML = '';
@@ -483,11 +483,11 @@
             fichesAAfficher.forEach(fiche => {
                 const tr = document.createElement('tr');
                 
-                // Créer un badge pour la catégorie
+                
                 const badgeClass = badge-$(fiche.categorie.toLowerCase());
                 const badge = <span class="badge ${badgeClass}">${fiche.categorie}</span>;
                 
-                // Prévisualisation de la note (limité à 40 caractères)
+            
                 const notePreview = fiche.note ? 
                     (fiche.note.length > 40 ? fiche.note.substring(0, 40) + '...' : fiche.note) : 
                     '';
@@ -508,7 +508,7 @@
             });
         }
         
-        // Alexandre: Filtrer les fiches selon la recherche et la catégorie
+
         function filtrerFiches() {
             const recherche = document.getElementById('recherche').value.toLowerCase();
             const categorie = document.getElementById('filtreCategorie').value;
@@ -526,7 +526,7 @@
             afficherFiches(fichesFiltrees);
         }
         
-        // Alexandre: Mettre a jour les statistiques
+
         function mettreAJourStatistiques() {
             document.getElementById('totalFiches').textContent = fiches.length;
             document.getElementById('totalPro').textContent = fiches.filter(f => f.categorie === 'Pro').length;
@@ -535,7 +535,7 @@
             document.getElementById('totalAutre').textContent = fiches.filter(f => f.categorie === 'Autre').length;
         }
         
-        // Alexandre: Supprimer une fiche
+
         function supprimerFiche(id) {
             if (confirm('etes-vous sur de vouloir supprimer cette fiche?')) {
                 fiches = fiches.filter(fiche => fiche.id !== id);
@@ -546,9 +546,9 @@
             }
         }
         
-        // Alexandre: Trier les fiches
+        
         function trierFiches(field) {
-            // Inverser la direction si on clique sur le même champ
+            
             if (currentSort.field === field) {
                 currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
             } else {
@@ -560,7 +560,7 @@
                 let valueA = a[field];
                 let valueB = b[field];
                 
-                // Pour le tri numérique sur l'ID
+                
                 if (field === 'id') {
                     valueA = parseInt(valueA);
                     valueB = parseInt(valueB);
@@ -578,7 +578,7 @@
             afficherFiches();
         }
         
-        // Alexandre: Modifier une fiche (Bonus)
+        
         function modifierFiche(id) {
             const fiche = fiches.find(f => f.id === id);
             if (!fiche) return;
@@ -604,7 +604,7 @@
             document.getElementById('ficheForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 
-                // Mettre à jour la fiche
+                
                 fiche.nom = document.getElementById('nom').value.trim();
                 fiche.contact = document.getElementById('contact').value.trim();
                 fiche.categorie = document.getElementById('categorie').value;
@@ -622,7 +622,6 @@
             });
         }
         
-        // Initialiser l'application au chargement de la page
         window.onload = init;
     </script>
 </body>

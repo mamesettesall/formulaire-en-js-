@@ -404,10 +404,8 @@
     </div>
     
     <script>
-        // =============================================
-        // FONCTIONS PRINCIPALES DE L'APPLICATION
-        // =============================================
         
+        // FONCTIONS PRINCIPALES DE L'APPLICATION
         /**
          * Fonction pour retourner la signature de l'étudiant
          * @returns {string} Nom complet de l'étudiant
@@ -589,7 +587,6 @@
         
         /**
          * Supprime une fiche après confirmation
-         * @param {number} id - L'identifiant de la fiche à supprimer
          */
         function supprimerFiche(id) {
             if (confirm('Êtes-vous sûr de vouloir supprimer cette fiche?')) {
@@ -603,7 +600,6 @@
         
         /**
          * Trie les fiches selon un champ spécifique
-         * @param {string} field - Le champ à trier (id, nom, contact, categorie)
          */
         function trierFiches(field) {
             // Inversion de la direction si on clique sur le même champ
@@ -639,8 +635,7 @@
         }
         
         /**
-         * Modifie une fiche existante (fonction bonus)
-         * @param {number} id - L'identifiant de la fiche à modifier
+         * Modifie une fiche existante (fonction bonus) 
          */
         function modifierFiche(id) {
             const fiche = fiches.find(f => f.id === id);
