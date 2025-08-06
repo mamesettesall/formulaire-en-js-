@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FICHE+ - Gestionnaire de fiches personnelles</title>
+    <style>
+        /* Styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --pro: #3498db;
+            --ami: #2ecc71;
+            --famille: #9b59b6;
+            --autre: #f39c12;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* En-tête */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            color: var(--secondary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 10px;
+            font-style: italic;
+            color: var(--dark);
+        }
+        
+        /* Grille principale */
+        .app-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 900px) {
+            .app-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Cartes */
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        /* Formulaire */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        /* Boutons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+        
+        /* Filtres */
+        .filters {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .filters .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        /* Tableau */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: var(--light);
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        
+        th:hover {
+            background-color: #d6dbdf;
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        /* Badges de catégorie */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .badge-pro { background: var(--pro); }
+        .badge-ami { background: var(--ami); }
+        .badge-famille { background: var(--famille); }
+        .badge-autre { background: var(--autre); }
+        
+        /* Actions dans le tableau */
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        /* Statistiques */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .stat-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .total-card {
+            background: linear-gradient(135deg, var(--primary), #2c3e50);
+            color: white;
+        }
+        
+        .total-card .stat-value {
+            color: white;
+        }
+        
+        .pro-card { background-color: rgba(52, 152, 219, 0.1); }
+        .ami-card { background-color: rgba(46, 204, 113, 0.1); }
+        .famille-card { background-color: rgba(155, 89, 182, 0.1); }
+        .autre-card { background-color: rgba(243, 156, 18, 0.1); }
+        
+        /* Prévisualisation de la note */
+        .note-preview {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            max-width: 300px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FICHE+</h1>
+            <p>Gestionnaire de fiches personnelles dynamique</p>
+            <div class="signature">Développé par: <span id="signature"></span></div>
+        </header>
+        
+        <div class="app-grid">
+            <div>
+                <!-- Formulaire de création de fiches -->
+                <div class="card">
+                    <h2 class="card-title">Créer une nouvelle fiche</h2>
+                    <form id="ficheForm">
+                        <div class="form-group">
+                            <label for="nom">Nom complet</label>
+                            <input type="text" id="nom" class="form-control" placeholder="mame sette sall" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact">Contact</label>
+                            <input type="text" id="contact" class="form-control" placeholder="mamesettesall498@email.com ou 0123456789" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="categorie">Catégorie</label>
+                            <select id="categorie" class="form-control" required>
+                                <option value="">-- Sélectionnez une catégorie --</option>
+                                <option value="Pro">Pro</option>
+                                <option value="Ami">Ami</option>
+                                <option value="Famille">Famille</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="note">Note personnelle</label>
+                            <textarea id="note" class="form-control" placeholder="Ajoutez une note personnelle..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Ajouter une fiche</button>
+                    </form>
+                </div>
+                
+                <!-- Section de statistiques -->
+                <div class="card">
+                    <h2 class="card-title">Statistiques</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card total-card">
+                            <h3>Total Fiches</h3>
+                            <div class="stat-value" id="totalFiches">0</div>
+                        </div>
+                        <div class="stat-card pro-card">
+                            <h3>Pro</h3>
+                            <div class="stat-value" id="totalPro">0</div>
+                        </div>
+                        <div class="stat-card ami-card">
+                            <h3>Ami</h3>
+                            <div class="stat-value" id="totalAmi">0</div>
+                        </div>
+                        <div class="stat-card famille-card">
+                            <h3>Famille</h3>
+                            <div class="stat-value" id="totalFamille">0</div>
+                        </div>
+                        <div class="stat-card autre-card">
+                            <h3>Autre</h3>
+                            <div class="stat-value" id="totalAutre">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <!-- Section de gestion des fiches -->
+                <div class="card">
+                    <h2 class="card-title">Fiches personnelles</h2>
+                    <div class="filters">
+                        <div class="form-group">
+                            <label for="recherche">Rechercher</label>
+                            <input type="text" id="recherche" class="form-control" placeholder="Rechercher par nom ou contact...">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="filtreCategorie">Filtrer par catégorie</label>
+                            <select id="filtreCategorie" class="form-control">
+                                <option value="">Toutes</option>
+                                <option value="Pro">Pro</option>
+                                <option value="Ami">Ami</option>
+                                <option value="Famille">Famille</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Tableau des fiches -->
+                    <div class="table-responsive">
+                        <table id="fichesTable">
+                            <thead>
+                                <tr>
+                                    <th data-sort="id">ID</th>
+                                    <th data-sort="nom">Nom</th>
+                                    <th data-sort="contact">Contact</th>
+                                    <th data-sort="categorie">Catégorie</th>
+                                    <th>Note</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fichesBody">
+                                <!-- Les fiches seront ajoutées ici dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // =============================================
+        // FONCTIONS PRINCIPALES DE L'APPLICATION
+        // =============================================
+        
+        /**
+         * Fonction pour retourner la signature de l'étudiant
+         * @returns {string} Nom complet de l'étudiant
+         */
+        function signatureEtudiant() {
+            return "kilifa gui sall";
+        }
+        
+        // Tableau pour stocker les fiches en mémoire
+        let fiches = [];
+        
+        // Configuration du tri actuel
+        let currentSort = { field: 'id', direction: 'asc' };
+        
+        /**
+         * Initialisation de l'application
+         * - Affiche la signature
+         * - Charge les fiches depuis localStorage
+         * - Affiche les fiches
+         * - Met à jour les statistiques
+         * - Configure les écouteurs d'événements
+         */
+        function init() {
+            document.getElementById('signature').textContent = signatureEtudiant();
+            chargerFiches();
+            afficherFiches();
+            mettreAJourStatistiques();
+            
+            // Événement pour le formulaire d'ajout/modification
+            document.getElementById('ficheForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                ajouterFiche();
+            });
+            
+            // Événements pour la recherche et le filtre
+            document.getElementById('recherche').addEventListener('input', filtrerFiches);
+            document.getElementById('filtreCategorie').addEventListener('change', filtrerFiches);
+            
+            // Événements pour le tri des colonnes
+            document.querySelectorAll('th[data-sort]').forEach(th => {
+                th.addEventListener('click', () => {
+                    const field = th.getAttribute('data-sort');
+                    trierFiches(field);
+                });
+            });
+        }
+        
+        /**
+         * Charge les fiches depuis le localStorage
+         */
+        function chargerFiches() {
+            const fichesSauvegardees = localStorage.getItem('fiches');
+            if (fichesSauvegardees) {
+                fiches = JSON.parse(fichesSauvegardees);
+            }
+        }
+        
+        /**
+         * Sauvegarde les fiches dans le localStorage
+         */
+        function sauvegarderFiches() {
+            localStorage.setItem('fiches', JSON.stringify(fiches));
+        }
+        
+        /**
+         * Ajoute une nouvelle fiche
+         * - Valide les champs obligatoires
+         * - Crée un objet fiche avec identifiant unique
+         * - Ajoute la fiche au tableau
+         * - Sauvegarde et met à jour l'affichage
+         */
+        function ajouterFiche() {
+            const nom = document.getElementById('nom').value.trim();
+            const contact = document.getElementById('contact').value.trim();
+            const categorie = document.getElementById('categorie').value;
+            const note = document.getElementById('note').value.trim();
+            
+            // Validation des champs obligatoires
+            if (!nom || !contact || !categorie) {
+                alert('Tous les champs obligatoires doivent être remplis!');
+                return;
+            }
+            
+            // Création de la nouvelle fiche
+            const nouvelleFiche = {
+                id: Date.now(), // Utilisation du timestamp comme identifiant unique
+                nom,
+                contact,
+                categorie,
+                note,
+                dateCreation: new Date().toISOString() // Date de création
+            };
+            
+            // Ajout au tableau et sauvegarde
+            fiches.push(nouvelleFiche);
+            sauvegarderFiches();
+            afficherFiches();
+            mettreAJourStatistiques();
+            
+            // Réinitialisation du formulaire
+            document.getElementById('ficheForm').reset();
+        }
+        
+        /**
+         * Affiche les fiches dans le tableau
+         * @param {Array} fichesAAfficher - Les fiches à afficher (par défaut toutes les fiches)
+         */
+        function afficherFiches(fichesAAfficher = fiches) {
+            const tbody = document.getElementById('fichesBody');
+            tbody.innerHTML = '';
+            
+            // Message si aucune fiche
+            if (fichesAAfficher.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Aucune fiche trouvée</td></tr>';
+                return;
+            }
+            
+            // Création des lignes du tableau
+            fichesAAfficher.forEach(fiche => {
+                const tr = document.createElement('tr');
+                
+                // Création d'un badge coloré pour la catégorie
+                const badgeClass = badge-$(fiche.categorie.toLowerCase());
+                const badge = <span class="badge ${badgeClass}">${fiche.categorie}</span>;
+                
+                // Prévisualisation de la note (limitée à 40 caractères)
+                const notePreview = fiche.note ? 
+                    (fiche.note.length > 40 ? fiche.note.substring(0, 40) + '...' : fiche.note) : 
+                    '';
+                
+                // Structure de la ligne du tableau
+                tr.innerHTML = `
+                    <td>${fiche.id}</td>
+                    <td>${fiche.nom}</td>
+                    <td>${fiche.contact}</td>
+                    <td>${badge}</td>
+                    <td class="note-preview" title="${fiche.note}">${notePreview}</td>
+                    <td class="actions">
+                        <button class="btn btn-warning" onclick="modifierFiche(${fiche.id})">Modifier</button>
+                        <button class="btn btn-danger" onclick="supprimerFiche(${fiche.id})">Supprimer</button>
+                    </td>
+                `;
+                
+                tbody.appendChild(tr);
+            });
+        }
+        
+        /**
+         * Filtre les fiches selon la recherche et la catégorie
+         */
+        function filtrerFiches() {
+            const recherche = document.getElementById('recherche').value.toLowerCase();
+            const categorie = document.getElementById('filtreCategorie').value;
+            
+            // Filtrage des fiches
+            const fichesFiltrees = fiches.filter(fiche => {
+                const matchRecherche = recherche === '' || 
+                    fiche.nom.toLowerCase().includes(recherche) || 
+                    fiche.contact.toLowerCase().includes(recherche);
+                
+                const matchCategorie = categorie === '' || fiche.categorie === categorie;
+                
+                return matchRecherche && matchCategorie;
+            });
+            
+            afficherFiches(fichesFiltrees);
+        }
+        
+        /**
+         * Met à jour les statistiques affichées
+         */
+        function mettreAJourStatistiques() {
+            document.getElementById('totalFiches').textContent = fiches.length;
+            document.getElementById('totalPro').textContent = fiches.filter(f => f.categorie === 'Pro').length;
+            document.getElementById('totalAmi').textContent = fiches.filter(f => f.categorie === 'Ami').length;
+            document.getElementById('totalFamille').textContent = fiches.filter(f => f.categorie === 'Famille').length;
+            document.getElementById('totalAutre').textContent = fiches.filter(f => f.categorie === 'Autre').length;
+        }
+        
+        /**
+         * Supprime une fiche après confirmation
+         * @param {number} id - L'identifiant de la fiche à supprimer
+         */
+        function supprimerFiche(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette fiche?')) {
+                fiches = fiches.filter(fiche => fiche.id !== id);
+                sauvegarderFiches();
+                afficherFiches();
+                filtrerFiches();
+                mettreAJourStatistiques();
+            }
+        }
+        
+        /**
+         * Trie les fiches selon un champ spécifique
+         * @param {string} field - Le champ à trier (id, nom, contact, categorie)
+         */
+        function trierFiches(field) {
+            // Inversion de la direction si on clique sur le même champ
+            if (currentSort.field === field) {
+                currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
+            } else {
+                currentSort.field = field;
+                currentSort.direction = 'asc';
+            }
+            
+            // Tri du tableau
+            fiches.sort((a, b) => {
+                let valueA = a[field];
+                let valueB = b[field];
+                
+                // Tri numérique pour l'ID
+                if (field === 'id') {
+                    valueA = parseInt(valueA);
+                    valueB = parseInt(valueB);
+                }
+                
+                // Comparaison selon la direction
+                if (valueA < valueB) {
+                    return currentSort.direction === 'asc' ? -1 : 1;
+                }
+                if (valueA > valueB) {
+                    return currentSort.direction === 'asc' ? 1 : -1;
+                }
+                return 0;
+            });
+            
+            afficherFiches();
+        }
+        
+        /**
+         * Modifie une fiche existante (fonction bonus)
+         * @param {number} id - L'identifiant de la fiche à modifier
+         */
+        function modifierFiche(id) {
+            const fiche = fiches.find(f => f.id === id);
+            if (!fiche) return;
+            
+            // Pré-remplir le formulaire avec les données de la fiche
+            document.getElementById('nom').value = fiche.nom;
+            document.getElementById('contact').value = fiche.contact;
+            document.getElementById('categorie').value = fiche.categorie;
+            document.getElementById('note').value = fiche.note;
+            
+            // Changer le bouton pour la modification
+            const submitBtn = document.querySelector('#ficheForm button[type="submit"]');
+            submitBtn.textContent = 'Modifier la fiche';
+            submitBtn.classList.remove('btn-primary');
+            submitBtn.classList.add('btn-warning');
+            
+            // Créer un nouveau formulaire pour remplacer l'ancien et gérer l'événement de modification
+            const oldForm = document.getElementById('ficheForm');
+            const newForm = oldForm.cloneNode(true);
+            oldForm.parentNode.replaceChild(newForm, oldForm);
+            
+            // Événement pour la modification
+            document.getElementById('ficheForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Mettre à jour la fiche
+                fiche.nom = document.getElementById('nom').value.trim();
+                fiche.contact = document.getElementById('contact').value.trim();
+                fiche.categorie = document.getElementById('categorie').value;
+                fiche.note = document.getElementById('note').value.trim();
+                
+                sauvegarderFiches();
+                afficherFiches();
+                mettreAJourStatistiques();
+                
+                // Réinitialiser le formulaire
+                document.getElementById('ficheForm').reset();
+                submitBtn.textContent = 'Ajouter une fiche';
+                submitBtn.classList.remove('btn-warning');
+                submitBtn.classList.add('btn-primary');
+            });
+        }
+        
+        // Initialiser l'application au chargement de la page
+        window.onload = init;
+    </script>
+</body>
+</html>
